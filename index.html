@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bolão da Copa - Palpites Oficial</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Palpites da Copa</h1>
+            <p>Registre e envie os palpites oficiais para o nosso Bolão da Copa!</p>
+        </header>
+
+        <!-- Indicador de visualização externa via link -->
+        <div id="viewing-badge" class="card" style="display: none; border-color: var(--accent-blue); background: rgba(0, 229, 255, 0.1); margin-bottom: 2rem; padding: 1.5rem; text-align: center;">
+            <h3 style="color: var(--accent-blue); margin-bottom: 0.5rem;">📖 Modo Visualização</h3>
+            <p id="viewing-message">Você está visualizando os palpites de alguém.</p>
+            <button type="button" class="btn btn-secondary" id="btn-import-local" style="margin-top: 1rem; padding: 0.5rem 1rem; font-size: 0.9rem; display: inline-flex;">
+                Importar para o meu navegador
+            </button>
+        </div>
+
+        <form id="predictions-form">
+            <!-- Informações Gerais -->
+            <div class="card">
+                <h2><span class="emoji">👤</span> Identificação</h2>
+                <div class="form-group">
+                    <label for="participant-name">Nome do Palpiteiro</label>
+                    <input type="text" id="participant-name" name="participant-name" placeholder="Digite o nome (Ex: Papai, João, etc.)" required>
+                </div>
+            </div>
+
+            <!-- Grande Campeão -->
+            <div class="card">
+                <h2><span class="emoji">👑</span> O Grande Campeão</h2>
+                
+                <div class="form-group">
+                    <label for="champion">Quem será o Campeão?</label>
+                    <select id="champion" name="champion" required>
+                        <option value="">Selecione um país...</option>
+                        <option value="Brasil">🇧🇷 Brasil</option>
+                        <option value="Argentina">🇦🇷 Argentina</option>
+                        <option value="França">🇫🇷 França</option>
+                        <option value="Alemanha">🇩🇪 Alemanha</option>
+                        <option value="Espanha">🇪🇸 Espanha</option>
+                        <option value="Portugal">🇵🇹 Portugal</option>
+                        <option value="Inglaterra">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Inglaterra</option>
+                        <option value="Itália">🇮🇹 Itália</option>
+                        <option value="Uruguai">🇺🇾 Uruguai</option>
+                        <option value="Bélgica">🇧🇪 Bélgica</option>
+                        <option value="Holanda">🇳🇱 Holanda</option>
+                        <option value="Croácia">🇭🇷 Croácia</option>
+                        <option value="Outro">Outro país</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="runnerup">Quem será o Vice-Campeão?</label>
+                    <select id="runnerup" name="runnerup" required>
+                        <option value="">Selecione um país...</option>
+                        <option value="Brasil">🇧🇷 Brasil</option>
+                        <option value="Argentina">🇦🇷 Argentina</option>
+                        <option value="França">🇫🇷 França</option>
+                        <option value="Alemanha">🇩🇪 Alemanha</option>
+                        <option value="Espanha">🇪🇸 Espanha</option>
+                        <option value="Portugal">🇵🇹 Portugal</option>
+                        <option value="Inglaterra">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Inglaterra</option>
+                        <option value="Itália">🇮🇹 Itália</option>
+                        <option value="Uruguai">🇺🇾 Uruguai</option>
+                        <option value="Bélgica">🇧🇪 Bélgica</option>
+                        <option value="Holanda">🇳🇱 Holanda</option>
+                        <option value="Croácia">🇭🇷 Croácia</option>
+                        <option value="Outro">Outro país</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Destaques Individuais -->
+            <div class="card">
+                <h2><span class="emoji">🏆</span> Destaques Individuais</h2>
+                
+                <div class="form-group">
+                    <label for="best-player">Melhor Jogador da Copa (Craque)</label>
+                    <input type="text" id="best-player" name="best-player" placeholder="Ex: Vinícius Jr., Mbappé..." required>
+                </div>
+
+                <div class="form-group">
+                    <label for="top-scorer">Artilheiro da Copa</label>
+                    <input type="text" id="top-scorer" name="top-scorer" placeholder="Ex: Haaland, Kane..." required>
+                </div>
+
+                <div class="form-group">
+                    <label for="zebra">A Grande Zebra/Surpresa</label>
+                    <input type="text" id="zebra" name="zebra" placeholder="Ex: Marrocos, Japão..." required>
+                </div>
+            </div>
+
+            <!-- Todos os 42 Jogos da Lista -->
+            <div class="card">
+                <h2><span class="emoji">⚽</span> Placar dos Jogos</h2>
+                <p style="margin-bottom: 1.5rem; color: var(--text-secondary); font-size: 0.9rem;">Preencha o placar previsto para cada partida do bolão:</p>
+                
+                <div class="matches-grid">
+                    <!-- Jogo 1 -->
+                    <div class="match-row">
+                        <div class="team home"><span>México</span><span class="flag">🇲🇽</span></div>
+                        <div class="score-inputs">
+                            <input type="text" class="score-input" name="m1-h" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                            <span class="score-divider">X</span>
+                            <input type="text" class="score-input" name="m1-a" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                        </div>
+                        <div class="team away"><span class="flag">🇿🇦</span><span>África do S.</span></div>
+                    </div>
+
+                    <!-- Jogo 2 -->
+                    <div class="match-row">
+                        <div class="team home"><span>Coréia do S.</span><span class="flag">🇰🇷</span></div>
+                        <div class="score-inputs">
+                            <input type="text" class="score-input" name="m2-h" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                            <span class="score-divider">X</span>
+                            <input type="text" class="score-input" name="m2-a" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                        </div>
+                        <div class="team away"><span class="flag">🇨🇿</span><span>Rep.Tcheca</span></div>
+                    </div>
+
+                    <!-- Jogo 3 -->
+                    <div class="match-row">
+                        <div class="team home"><span>EUA</span><span class="flag">🇺🇸</span></div>
+                        <div class="score-inputs">
+                            <input type="text" class="score-input" name="m3-h" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                            <span class="score-divider">X</span>
+                            <input type="text" class="score-input" name="m3-a" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                        </div>
+                        <div class="team away"><span class="flag">🇵🇾</span><span>Paraguai</span></div>
+                    </div>
+
+                    <!-- Jogo 4 -->
+                    <div class="match-row" style="border-color: rgba(0, 255, 135, 0.3); background: rgba(0, 255, 135, 0.03);">
+                        <div class="team home"><span>BRASIL</span><span class="flag">🇧🇷</span></div>
+                        <div class="score-inputs">
+                            <input type="text" class="score-input" name="m4-h" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                            <span class="score-divider">X</span>
+                            <input type="text" class="score-input" name="m4-a" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                        </div>
+                        <div class="team away"><span class="flag">🇲🇦</span><span>MARROCOS</span></div>
+                    </div>
+
+                    <!-- Jogo 5 -->
+                    <div class="match-row">
+                        <div class="team home"><span>Austrália</span><span class="flag">🇦🇺</span></div>
+                        <div class="score-inputs">
+                            <input type="text" class="score-input" name="m5-h" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                            <span class="score-divider">X</span>
+                            <input type="text" class="score-input" name="m5-a" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                        </div>
+                        <div class="team away"><span class="flag">🇹🇷</span><span>Turquia</span></div>
+                    </div>
+
+                    <!-- Jogo 6 -->
+                    <div class="match-row">
+                        <div class="team home"><span>Holanda</span><span class="flag">🇳🇱</span></div>
+                        <div class="score-inputs">
+                            <input type="text" class="score-input" name="m6-h" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                            <span class="score-divider">X</span>
+                            <input type="text" class="score-input" name="m6-a" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                        </div>
+                        <div class="team away"><span class="flag">🇯🇵</span><span>Japão</span></div>
+                    </div>
+
+                    <!-- Jogo 7 -->
+                    <div class="match-row">
+                        <div class="team home"><span>Csta Marfim</span><span class="flag">🇨🇮</span></div>
+                        <div class="score-inputs">
+                            <input type="text" class="score-input" name="m7-h" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                            <span class="score-divider">X</span>
+                            <input type="text" class="score-input" name="m7-a" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                        </div>
+                        <div class="team away"><span class="flag">🇪🇨</span><span>Equador</span></div>
+                    </div>
+
+                    <!-- Jogo 8 -->
+                    <div class="match-row">
+                        <div class="team home"><span>Suécia</span><span class="flag">🇸🇪</span></div>
+                        <div class="score-inputs">
+                            <input type="text" class="score-input" name="m8-h" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                            <span class="score-divider">X</span>
+                            <input type="text" class="score-input" name="m8-a" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                        </div>
+                        <div class="team away"><span class="flag">🇹🇳</span><span>Tunísia</span></div>
+                    </div>
+
+                    <!-- Jogo 9 -->
+                    <div class="match-row">
+                        <div class="team home"><span>Bélgica</span><span class="flag">🇧🇪</span></div>
+                        <div class="score-inputs">
+                            <input type="text" class="score-input" name="m9-h" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                            <span class="score-divider">X</span>
+                            <input type="text" class="score-input" name="m9-a" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                        </div>
+                        <div class="team away"><span class="flag">🇪🇬</span><span>Egito</span></div>
+                    </div>
+
+                    <!-- Jogo 10 -->
+                    <div class="match-row">
+                        <div class="team home"><span>Arábia Saud</span><span class="flag">🇸🇦</span></div>
+                        <div class="score-inputs">
+                            <input type="text" class="score-input" name="m10-h" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                            <span class="score-divider">X</span>
+                            <input type="text" class="score-input" name="m10-a" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                        </div>
+                        <div class="team away"><span class="flag">🇺🇾</span><span>Uruguai</span></div>
+                    </div>
+
+                    <!-- Jogo 11 -->
+                    <div class="match-row">
+                        <div class="team home"><span>FRANÇA</span><span class="flag">🇫🇷</span></div>
+                        <div class="score-inputs">
+                            <input type="text" class="score-input" name="m11-h" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                            <span class="score-divider">X</span>
+                            <input type="text" class="score-input" name="m11-a" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                        </div>
+                        <div class="team away"><span class="flag">🇸🇳</span><span>SENEGAL</span></div>
+                    </div>
+
+                    <!-- Jogo 12 -->
+                    <div class="match-row">
+                        <div class="team home"><span>ARGENTINA</span><span class="flag">🇦🇷</span></div>
+                        <div class="score-inputs">
+                            <input type="text" class="score-input" name="m12-h" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                            <span class="score-divider">X</span>
+                            <input type="text" class="score-input" name="m12-a" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                        </div>
+                        <div class="team away"><span class="flag">🇩🇿</span><span>ARGÉLIA</span></div>
+                    </div>
+
+                    <!-- Jogo 13 -->
+                    <div class="match-row">
+                        <div class="team home"><span>PORTUGAL</span><span class="flag">🇵🇹</span></div>
+                        <div class="score-inputs">
+                            <input type="text" class="score-input" name="m13-h" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                            <span class="score-divider">X</span>
+                            <input type="text" class="score-input" name="m13-a" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                        </div>
+                        <div class="team away"><span class="flag">🇨🇩</span><span>R.D. CONGO</span></div>
+                    </div>
+
+                    <!-- Jogo 14 -->
+                    <div class="match-row">
+                        <div class="team home"><span>Inglaterra</span><span class="flag">🏴󠁧󠁢󠁥󠁮󠁧󠁿</span></div>
+                        <div class="score-inputs">
+                            <input type="text" class="score-input" name="m14-h" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                            <span class="score-divider">X</span>
+                            <input type="text" class="score-input" name="m14-a" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                        </div>
+                        <div class="team away"><span class="flag">🇭🇷</span><span>Croácia</span></div>
+                    </div>
+
+                    <!-- Jogo 15 -->
+                    <div class="match-row">
+                        <div class="team home"><span>Rep.Tcheca</span><span class="flag">🇨🇿</span></div>
+                        <div class="score-inputs">
+                            <input type="text" class="score-input" name="m15-h" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                            <span class="score-divider">X</span>
+                            <input type="text" class="score-input" name="m15-a" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                        </div>
+                        <div class="team away"><span class="flag">🇿🇦</span><span>África do S.</span></div>
+                    </div>
+
+                    <!-- Jogo 16 -->
+                    <div class="match-row">
+                        <div class="team home"><span>Suíça</span><span class="flag">🇨🇭</span></div>
+                        <div class="score-inputs">
+                            <input type="text" class="score-input" name="m16-h" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                            <span class="score-divider">X</span>
+                            <input type="text" class="score-input" name="m16-a" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                        </div>
+                        <div class="team away"><span class="flag">🇧🇦</span><span>Bósnia</span></div>
+                    </div>
+
+                    <!-- Jogo 17 -->
+                    <div class="match-row">
+                        <div class="team home"><span>México</span><span class="flag">🇲🇽</span></div>
+                        <div class="score-inputs">
+                            <input type="text" class="score-input" name="m17-h" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                            <span class="score-divider">X</span>
+                            <input type="text" class="score-input" name="m17-a" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                        </div>
+                        <div class="team away"><span class="flag">🇰🇷</span><span>Coréia do S.</span></div>
+                    </div>
+
+                    <!-- Jogo 18 -->
+                    <div class="match-row">
+                        <div class="team home"><span>EUA</span><span class="flag">🇺🇸</span></div>
+                        <div class="score-inputs">
+                            <input type="text" class="score-input" name="m18-h" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                            <span class="score-divider">X</span>
+                            <input type="text" class="score-input" name="m18-a" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                        </div>
+                        <div class="team away"><span class="flag">🇦🇺</span><span>Austrália</span></div>
+                    </div>
+
+                    <!-- Jogo 19 -->
+                    <div class="match-row">
+                        <div class="team home"><span>Escócia</span><span class="flag">🏴󠁧󠁢󠁳󠁣󠁴󠁿</span></div>
+                        <div class="score-inputs">
+                            <input type="text" class="score-input" name="m19-h" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                            <span class="score-divider">X</span>
+                            <input type="text" class="score-input" name="m19-a" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                        </div>
+                        <div class="team away"><span class="flag">🇲🇦</span><span>Marrocos</span></div>
+                    </div>
+
+                    <!-- Jogo 20 -->
+                    <div class="match-row">
+                        <div class="team home"><span>Turquia</span><span class="flag">🇹🇷</span></div>
+                        <div class="score-inputs">
+                            <input type="text" class="score-input" name="m20-h" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                            <span class="score-divider">X</span>
+                            <input type="text" class="score-input" name="m20-a" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                        </div>
+                        <div class="team away"><span class="flag">🇵🇾</span><span>Paraguai</span></div>
+                    </div>
+
+                    <!-- Jogo 21 -->
+                    <div class="match-row">
+                        <div class="team home"><span>Holanda</span><span class="flag">🇳🇱</span></div>
+                        <div class="score-inputs">
+                            <input type="text" class="score-input" name="m21-h" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                            <span class="score-divider">X</span>
+                            <input type="text" class="score-input" name="m21-a" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                        </div>
+                        <div class="team away"><span class="flag">🇸🇪</span><span>Suécia</span></div>
+                    </div>
+
+                    <!-- Jogo 22 -->
+                    <div class="match-row">
+                        <div class="team home"><span>Alemanha</span><span class="flag">🇩🇪</span></div>
+                        <div class="score-inputs">
+                            <input type="text" class="score-input" name="m22-h" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                            <span class="score-divider">X</span>
+                            <input type="text" class="score-input" name="m22-a" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                        </div>
+                        <div class="team away"><span class="flag">🇨🇮</span><span>Csta Marfim</span></div>
+                    </div>
+
+                    <!-- Jogo 23 -->
+                    <div class="match-row">
+                        <div class="team home"><span>Tunísia</span><span class="flag">🇹🇳</span></div>
+                        <div class="score-inputs">
+                            <input type="text" class="score-input" name="m23-h" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                            <span class="score-divider">X</span>
+                            <input type="text" class="score-input" name="m23-a" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                        </div>
+                        <div class="team away"><span class="flag">🇯🇵</span><span>Japão</span></div>
+                    </div>
+
+                    <!-- Jogo 24 -->
+                    <div class="match-row">
+                        <div class="team home"><span>ARGENTINA</span><span class="flag">🇦🇷</span></div>
+                        <div class="score-inputs">
+                            <input type="text" class="score-input" name="m24-h" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                            <span class="score-divider">X</span>
+                            <input type="text" class="score-input" name="m24-a" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                        </div>
+                        <div class="team away"><span class="flag">🇦🇹</span><span>ÁUSTRIA</span></div>
+                    </div>
+
+                    <!-- Jogo 25 -->
+                    <div class="match-row">
+                        <div class="team home"><span>Noruega</span><span class="flag">🇳🇴</span></div>
+                        <div class="score-inputs">
+                            <input type="text" class="score-input" name="m25-h" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                            <span class="score-divider">X</span>
+                            <input type="text" class="score-input" name="m25-a" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                        </div>
+                        <div class="team away"><span class="flag">🇸🇳</span><span>Senegal</span></div>
+                    </div>
+
+                    <!-- Jogo 26 -->
+                    <div class="match-row">
+                        <div class="team home"><span>Inglaterra</span><span class="flag">🏴󠁧󠁢󠁥󠁮󠁧󠁿</span></div>
+                        <div class="score-inputs">
+                            <input type="text" class="score-input" name="m26-h" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                            <span class="score-divider">X</span>
+                            <input type="text" class="score-input" name="m26-a" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                        </div>
+                        <div class="team away"><span class="flag">🇬🇭</span><span>Gana</span></div>
+                    </div>
+
+                    <!-- Jogo 27 -->
+                    <div class="match-row">
+                        <div class="team home"><span>Colômbia</span><span class="flag">🇨🇴</span></div>
+                        <div class="score-inputs">
+                            <input type="text" class="score-input" name="m27-h" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                            <span class="score-divider">X</span>
+                            <input type="text" class="score-input" name="m27-a" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                        </div>
+                        <div class="team away"><span class="flag">🇨🇩</span><span>R.D. Congo</span></div>
+                    </div>
+
+                    <!-- Jogo 28 -->
+                    <div class="match-row" style="border-color: rgba(0, 255, 135, 0.3); background: rgba(0, 255, 135, 0.03);">
+                        <div class="team home"><span>ESCÓCIA</span><span class="flag">🏴󠁧󠁢󠁳󠁣󠁴󠁿</span></div>
+                        <div class="score-inputs">
+                            <input type="text" class="score-input" name="m28-h" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                            <span class="score-divider">X</span>
+                            <input type="text" class="score-input" name="m28-a" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                        </div>
+                        <div class="team away"><span class="flag">🇧🇷</span><span>BRASIL</span></div>
+                    </div>
+
+                    <!-- Jogo 29 -->
+                    <div class="match-row">
+                        <div class="team home"><span>Rep.Tcheca</span><span class="flag">🇨🇿</span></div>
+                        <div class="score-inputs">
+                            <input type="text" class="score-input" name="m29-h" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                            <span class="score-divider">X</span>
+                            <input type="text" class="score-input" name="m29-a" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                        </div>
+                        <div class="team away"><span class="flag">🇲🇽</span><span>México</span></div>
+                    </div>
+
+                    <!-- Jogo 30 -->
+                    <div class="match-row">
+                        <div class="team home"><span>África do S.</span><span class="flag">🇿🇦</span></div>
+                        <div class="score-inputs">
+                            <input type="text" class="score-input" name="m30-h" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                            <span class="score-divider">X</span>
+                            <input type="text" class="score-input" name="m30-a" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                        </div>
+                        <div class="team away"><span class="flag">🇰🇷</span><span>Coréia do S.</span></div>
+                    </div>
+
+                    <!-- Jogo 31 -->
+                    <div class="match-row">
+                        <div class="team home"><span>Equador</span><span class="flag">🇪🇨</span></div>
+                        <div class="score-inputs">
+                            <input type="text" class="score-input" name="m31-h" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                            <span class="score-divider">X</span>
+                            <input type="text" class="score-input" name="m31-a" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                        </div>
+                        <div class="team away"><span class="flag">🇩🇪</span><span>Alemanha</span></div>
+                    </div>
+
+                    <!-- Jogo 32 -->
+                    <div class="match-row">
+                        <div class="team home"><span>Japão</span><span class="flag">🇯🇵</span></div>
+                        <div class="score-inputs">
+                            <input type="text" class="score-input" name="m32-h" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                            <span class="score-divider">X</span>
+                            <input type="text" class="score-input" name="m32-a" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                        </div>
+                        <div class="team away"><span class="flag">🇸🇪</span><span>Suécia</span></div>
+                    </div>
+
+                    <!-- Jogo 33 -->
+                    <div class="match-row">
+                        <div class="team home"><span>Tunísia</span><span class="flag">🇹🇳</span></div>
+                        <div class="score-inputs">
+                            <input type="text" class="score-input" name="m33-h" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                            <span class="score-divider">X</span>
+                            <input type="text" class="score-input" name="m33-a" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                        </div>
+                        <div class="team away"><span class="flag">🇳🇱</span><span>Holanda</span></div>
+                    </div>
+
+                    <!-- Jogo 34 -->
+                    <div class="match-row">
+                        <div class="team home"><span>Turquia</span><span class="flag">🇹🇷</span></div>
+                        <div class="score-inputs">
+                            <input type="text" class="score-input" name="m34-h" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                            <span class="score-divider">X</span>
+                            <input type="text" class="score-input" name="m34-a" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                        </div>
+                        <div class="team away"><span class="flag">🇺🇸</span><span>EUA</span></div>
+                    </div>
+
+                    <!-- Jogo 35 -->
+                    <div class="match-row">
+                        <div class="team home"><span>Paraguai</span><span class="flag">🇵🇾</span></div>
+                        <div class="score-inputs">
+                            <input type="text" class="score-input" name="m35-h" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                            <span class="score-divider">X</span>
+                            <input type="text" class="score-input" name="m35-a" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                        </div>
+                        <div class="team away"><span class="flag">🇦🇺</span><span>Austrália</span></div>
+                    </div>
+
+                    <!-- Jogo 36 -->
+                    <div class="match-row">
+                        <div class="team home"><span>Noruega</span><span class="flag">🇳🇴</span></div>
+                        <div class="score-inputs">
+                            <input type="text" class="score-input" name="m36-h" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                            <span class="score-divider">X</span>
+                            <input type="text" class="score-input" name="m36-a" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                        </div>
+                        <div class="team away"><span class="flag">🇫🇷</span><span>FRANÇA</span></div>
+                    </div>
+
+                    <!-- Jogo 37 -->
+                    <div class="match-row">
+                        <div class="team home"><span>Cabo Verde</span><span class="flag">🇨🇻</span></div>
+                        <div class="score-inputs">
+                            <input type="text" class="score-input" name="m37-h" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                            <span class="score-divider">X</span>
+                            <input type="text" class="score-input" name="m37-a" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                        </div>
+                        <div class="team away"><span class="flag">🇸🇦</span><span>Arábia Saud</span></div>
+                    </div>
+
+                    <!-- Jogo 38 -->
+                    <div class="match-row">
+                        <div class="team home"><span>Uruguai</span><span class="flag">🇺🇾</span></div>
+                        <div class="score-inputs">
+                            <input type="text" class="score-input" name="m38-h" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                            <span class="score-divider">X</span>
+                            <input type="text" class="score-input" name="m38-a" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                        </div>
+                        <div class="team away"><span class="flag">🇪🇸</span><span>Espanha</span></div>
+                    </div>
+
+                    <!-- Jogo 39 -->
+                    <div class="match-row">
+                        <div class="team home"><span>Egito</span><span class="flag">🇪🇬</span></div>
+                        <div class="score-inputs">
+                            <input type="text" class="score-input" name="m39-h" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                            <span class="score-divider">X</span>
+                            <input type="text" class="score-input" name="m39-a" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                        </div>
+                        <div class="team away"><span class="flag">🇮🇷</span><span>Irã</span></div>
+                    </div>
+
+                    <!-- Jogo 40 -->
+                    <div class="match-row">
+                        <div class="team home"><span>Croácia</span><span class="flag">🇭🇷</span></div>
+                        <div class="score-inputs">
+                            <input type="text" class="score-input" name="m40-h" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                            <span class="score-divider">X</span>
+                            <input type="text" class="score-input" name="m40-a" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                        </div>
+                        <div class="team away"><span class="flag">🇬🇭</span><span>Gana</span></div>
+                    </div>
+
+                    <!-- Jogo 41 -->
+                    <div class="match-row">
+                        <div class="team home"><span>COLÔMBIA</span><span class="flag">🇨🇴</span></div>
+                        <div class="score-inputs">
+                            <input type="text" class="score-input" name="m41-h" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                            <span class="score-divider">X</span>
+                            <input type="text" class="score-input" name="m41-a" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                        </div>
+                        <div class="team away"><span class="flag">🇵🇹</span><span>PORTUGAL</span></div>
+                    </div>
+
+                    <!-- Jogo 42 -->
+                    <div class="match-row">
+                        <div class="team home"><span>Argélia</span><span class="flag">🇩🇿</span></div>
+                        <div class="score-inputs">
+                            <input type="text" class="score-input" name="m42-h" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                            <span class="score-divider">X</span>
+                            <input type="text" class="score-input" name="m42-a" maxlength="2" pattern="[0-9]*" inputmode="numeric" required>
+                        </div>
+                        <div class="team away"><span class="flag">🇦🇹</span><span>Áustria</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botões de Ação -->
+            <div class="actions">
+                <button type="submit" class="btn btn-primary" id="btn-save">
+                    💾 Salvar Palpites
+                </button>
+                <button type="button" class="btn btn-secondary" id="btn-share">
+                    🟢 Compartilhar WhatsApp
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">Palpites salvos com sucesso! 🏆</div>
+
+    <script src="app.js"></script>
+</body>
+</html>
